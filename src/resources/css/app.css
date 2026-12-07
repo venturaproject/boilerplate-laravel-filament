@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+/* Archivos Blade de Laravel */
+@source "../../resources/**/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+
+/* Archivos JS y Vue */
+@source "../../resources/**/*.js";
+@source "../../resources/**/*.vue";

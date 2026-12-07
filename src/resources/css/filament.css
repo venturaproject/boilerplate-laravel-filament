@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+/* Custom styles */
+.filament-tables-deselect-all-button {
+    --c-600: var(--primary-600) !important;
+    --c-400: var(--primary-400) !important;
+}
+
+.fi-fo-helper-text {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+/* OTP input: centrar las cajas y borde más prominente */
+.fi-one-time-code-input-ctn {
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.fi-one-time-code-input-digit-field {
+    border-width: 2px !important;
+    border-color: rgb(156 163 175) !important;
+}
+
+.dark .fi-one-time-code-input-digit-field {
+    border-color: rgb(75 85 99) !important;
+}

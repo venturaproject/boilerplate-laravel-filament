@@ -1,0 +1,14 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+
+@config 'tailwind.config.js';
+
+.filament-tables-deselect-all-button {
+    --c-600: var(--primary-600) !important;
+    --c-400: var(--primary-400) !important;
+}
+
+.fi-fo-helper-text {
+    font-size: 0.75rem; /* Tamaño pequeño (12px aprox) */
+    color: #6b7280;     /* Un gris suave (equivalente a text-gray-500 de Tailwind) */
+    margin-top: 0.25rem; /* Un pequeño margen superior */
+}

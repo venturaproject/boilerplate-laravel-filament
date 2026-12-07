@@ -1,0 +1,80 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+
+parameters:
+    paths:
+        - app/Application
+        - app/Domain
+        - app/Infrastructure
+        - database
+        - routes
+        - tests
+
+    level: 10
+
+    parallel:
+        maximumNumberOfProcesses: 1
+
+    scanFiles:
+        - bootstrap/app.php
+        - vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php
+
+    inferPrivatePropertyTypeFromConstructor: true
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: false
+
+    ignoreErrors:
+        - message: '#Strict comparison using !== between numeric-string and '' will always evaluate to true.#'
+
+        # CommandBus/QueryBus dispatch tables are intentionally duck-typed: each
+        # handler narrows `handle()` to its own specific Command/Query class, which
+        # means it cannot formally `implements HasHandleMethod`/`QueryHandlerInterface`
+        # (PHP forbids narrowing a parameter type — that would break every handler's
+        # LSP compatibility with the marker interface). The array's real invariant
+        # ("every value has a callable handle() method") isn't expressible without
+        # that formal `implements`, so this one mismatch is accepted rather than
+        # rewriting every handler's signature to `handle(object $command)` just to
+        # satisfy the checker.
+        - message: '#Parameter \#1 \$handlers of class App\\Infrastructure\\Bus\\Command\\CommandBus constructor expects array<class-string, App\\Infrastructure\\Bus\\Command\\HasHandleMethod>#'
+          path: app/Infrastructure/Providers/CommandServiceProvider.php
+        - message: '#Parameter \#1 \$handlers of class App\\Infrastructure\\Bus\\Query\\QueryBus constructor expects array<class-string, App\\Infrastructure\\Bus\\Query\\QueryHandlerInterface>#'
+          path: app/Infrastructure/Providers/QueryServiceProvider.php
+
+        # PHPUnit methods in tests
+        - message: '#Call to an undefined method.*assertNotNull#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*assertTrue#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*assertEquals#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*createMock#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*getMockBuilder#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*expects#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*once#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*never#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*exactly#'
+          paths:
+              - tests/
+        - message: '#Call to an undefined method.*logicalOr#'
+          paths:
+              - tests/
+        - message: '#Attribute class PHPUnit\\Framework\\Attributes\\Test does not exist#'
+          paths:
+              - tests/
+        - message: '#Class PHPUnit\\Framework\\MockObject\\MockObject does not exist#'
+          paths:
+              - tests/

@@ -1,0 +1,55 @@
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Container data and local dumps
+mailpit-data/
+/infrastructure/mailpit-data/
+/infrastructure/.bash_history
+/infrastructure/*.sql
+
+# IDE and local tools
+.idea/
+.vscode/
+.nova/
+.zed/
+*.DS_Store
+.playwright-mcp/
+.claude/
+
+# Keep the existing application repository metadata local.
+/src/.git/
+
+# Application-local environment and generated dependencies/artifacts.
+/src/.env
+/src/.env.*
+!/src/.env.example
+/src/vendor/
+/src/node_modules/
+/src/.phpunit.cache/
+/src/.phpunit.result.cache
+/src/.deptrac.cache
+/src/.phpactor.json
+/src/.fleet/
+/src/auth.json
+/src/npm-debug.log
+/src/yarn-error.log
+/src/storage/*.key
+/src/storage/pail/
+/src/storage/debugbar/
+/src/public/build/
+/src/public/hot
+/src/public/storage
+/src/storage/logs/*
+!/src/storage/logs/.gitignore
+/src/storage/framework/cache/data/*
+!/src/storage/framework/cache/data/.gitignore
+/src/storage/framework/sessions/*
+!/src/storage/framework/sessions/.gitignore
+/src/storage/framework/views/*
+!/src/storage/framework/views/.gitignore
+/src/storage/framework/testing/*
+!/src/storage/framework/testing/.gitignore
+/src/bootstrap/cache/*
+!/src/bootstrap/cache/.gitignore

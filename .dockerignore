@@ -1,0 +1,30 @@
+# Git metadata and local environment files
+.git
+**/.git
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local tooling, dependencies, and generated files
+.claude/
+.playwright-mcp/
+**/vendor/
+**/node_modules/
+**/.phpunit.cache/
+**/.phpunit.result.cache
+**/.deptrac.cache
+**/storage/logs/
+**/storage/framework/cache/
+**/storage/framework/sessions/
+**/storage/framework/views/
+**/storage/framework/testing/
+**/bootstrap/cache/
+**/public/build/
+**/public/hot
+**/public/storage
+
+# Local database exports and command history
+infrastructure/*.sql
+infrastructure/.bash_history

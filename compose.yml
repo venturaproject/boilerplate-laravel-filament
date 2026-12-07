@@ -1,0 +1,97 @@
+services:
+  laravel:
+    image: laravel-${PROJECT_NAME}:latest
+    build:
+      context: .
+      dockerfile: ./infrastructure/php/Dockerfile
+      args:
+        VERSION: latest
+    container_name: laravel-${PROJECT_NAME}
+    volumes:
+      - ./src:/var/www
+      - ./infrastructure/php/php.ini:/usr/local/etc/php/conf.d/docker-php-config.ini
+      - ./infrastructure/php/xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+    command: ["php-fpm"]
+    ports:
+      - "9027:9000"
+    networks:
+      - boilerplate
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-${PROJECT_NAME}
+    volumes:
+      - ./infrastructure/nginx/backend.conf:/etc/nginx/conf.d/backend.conf
+      - ./src:/var/www
+    ports:
+      - "8044:80"
+    depends_on:
+      - laravel
+    networks:
+      - boilerplate
+
+  mysql:
+    image: mariadb:10.5
+    container_name: mysql-${PROJECT_NAME}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3328:3306"
+    networks:
+      - boilerplate
+
+  node:
+    build:
+      context: .
+      dockerfile: ./infrastructure/node/Dockerfile
+    container_name: node-${PROJECT_NAME}
+    working_dir: /app
+    volumes:
+      - ./src:/app
+      - node_modules:/app/node_modules
+    command: sh -c "npm install && npm run build && tail -f /dev/null"
+    depends_on:
+      - laravel
+    networks:
+      - boilerplate
+
+  supervisor:
+    image: supervisor-${PROJECT_NAME}:latest
+    container_name: supervisor-${PROJECT_NAME}
+    build:
+      context: .
+      dockerfile: ./infrastructure/supervisor/Dockerfile
+      args:
+        VERSION: latest
+    volumes:
+      - ./src:/var/www
+      - ./infrastructure/supervisor/supervisord.conf:/etc/supervisor/supervisord.conf
+    ports:
+      - "9019:9001"
+    environment:
+      PROJECT_NAME: ${PROJECT_NAME}
+    depends_on:
+      - laravel
+    networks:
+      - boilerplate
+
+  mail:
+    container_name: mail-${PROJECT_NAME}
+    image: axllent/mailpit:latest
+    ports:
+      - "8075:8025"
+      - "1095:1025"
+    volumes:
+      - ./infrastructure/mailpit-data:/home/mailpit
+    networks:
+      - boilerplate
+
+networks:
+  boilerplate:
+    driver: bridge
+
+volumes:
+  node_modules:
