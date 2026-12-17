@@ -29,6 +29,7 @@ class GenerarPdfService
     /**
      * Genera un PDF desde una vista y datos.
      *
+     * @param  view-string  $vista
      * @param  array<string, mixed>  $datos
      */
     public function generar(string $vista, array $datos = [], ?string $nombreArchivo = 'documento'): StreamedResponse
